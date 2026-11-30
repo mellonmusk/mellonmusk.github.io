@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hojeong Kim — Software Engineer</title>
+<meta name="description" content="Hojeong Kim builds AI agents and takes them to production: LangGraph and RAG agents, MCP-based incident triage, CI/CD and observability, and well-tested Spring Boot backends. Bilingual in Korean and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1111;
+    --navy:#161d26;
+    --body:#232f3e;
+    --muted:#5f6b7a;
+    --line:#e6e8eb;
+    --accent:#f26b21;
+    --bg:#ffffff;
+    --maxw:1180px;
+    --header-h:72px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 24px)}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+  /* ---------- Header ---------- */
+  .topbar{height:4px;background:#eef0f2}
+  header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  header .wrap{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .logo{font-weight:800;font-size:28px;letter-spacing:-.02em;text-decoration:none;color:var(--navy);white-space:nowrap}
+  .logo span{color:var(--accent)}
+  nav.top{display:flex;align-items:center;gap:34px}
+  nav.top a{font-weight:600;font-size:16px;text-decoration:none;color:var(--navy);padding:6px 0;border-bottom:2px solid transparent;transition:border-color .15s}
+  nav.top a:hover{border-bottom-color:var(--accent)}
+  nav.top a.gh{display:inline-flex;align-items:center;gap:8px;font-weight:500}
+  nav.top svg{width:18px;height:18px}
+  .menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer}
+  .menu-btn svg{width:26px;height:26px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:104px 0 88px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:64px;align-items:start}
+  .eyebrow{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+  .hero h1{margin:0;font-weight:800;font-size:clamp(44px,5.4vw,68px);line-height:1.12;letter-spacing:-.025em;color:var(--navy)}
+  .hero .lede{margin:0;font-size:clamp(19px,1.9vw,24px);line-height:1.6;font-weight:400;color:var(--navy)}
+  .hero .lede strong{font-weight:600}
+  .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+  .fact{font-size:15px;line-height:1.5;color:var(--muted)}
+  .fact b{display:block;color:var(--navy);font-weight:600;font-size:16px}
+
+  /* ---------- Highlights ---------- */
+  .highlights{background:#f6f7f9;padding:72px 0 80px;margin-bottom:96px}
+  .highlights h2{margin:0 0 8px;font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+  .highlights .sub{margin:0 0 40px;font-size:18px;color:var(--muted)}
+  .hl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .hl{background:#fff;border-top:3px solid var(--accent);padding:26px 24px 24px;border-radius:2px;display:flex;flex-direction:column;text-decoration:none;transition:box-shadow .15s,transform .15s}
+  .hl:hover{box-shadow:0 10px 28px rgba(15,17,17,.10);transform:translateY(-2px)}
+  .hl .num{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1}
+  .hl .num small{font-size:16px;font-weight:600;color:var(--muted);margin-left:4px}
+  .hl h3{margin:14px 0 8px;font-size:18px;font-weight:600;color:var(--navy)}
+  .hl p{margin:0 0 16px;font-size:15px;line-height:1.65;color:var(--body);flex:1}
+  .hl .more{font-size:14px;font-weight:600;color:var(--accent)}
+
+  /* ---------- Sections ---------- */
+  .main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:64px}
+  aside.toc{position:sticky;top:calc(var(--header-h) + 40px);align-self:start;max-height:calc(100vh - var(--header-h) - 60px);overflow:auto;padding-bottom:24px}
+  .toc h4{margin:28px 0 10px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .toc h4:first-child{margin-top:4px}
+  .toc a{display:block;padding:8px 0;font-size:16px;color:#7a8594;text-decoration:none;transition:color .15s}
+  .toc a:hover{color:var(--ink)}
+  .toc a.active{color:var(--ink);font-weight:500}
+
+  section.group{padding-bottom:40px}
+  .group-title{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;padding-top:8px}
+  article.entry{padding:24px 0 72px;border-bottom:1px solid var(--line);margin-bottom:56px}
+  article.entry:last-child{border-bottom:0}
+  .entry h2{margin:0 0 10px;font-size:32px;font-weight:400;letter-spacing:-.01em;color:var(--ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--muted);margin-bottom:22px}
+  .meta .badge{color:var(--accent);font-weight:600}
+  .entry p{margin:0 0 18px;font-size:17.5px;line-height:1.9;color:var(--body)}
+  .entry p.summary{font-size:20px;line-height:1.6;color:var(--navy);margin-bottom:22px}
+  .entry ul{margin:0 0 18px;padding-left:20px}
+  .entry li{font-size:17px;line-height:1.8;color:var(--body);margin-bottom:8px}
+  .entry li b{color:var(--navy);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+  .tag{font-size:13.5px;font-weight:500;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--navy);background:#fafbfc}
+  .tag.strong{border-color:var(--navy);background:var(--navy);color:#fff}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;text-decoration:none;color:var(--navy);padding:10px 16px;border:1.5px solid var(--navy);border-radius:6px;transition:background .15s,color .15s}
+  .btn:hover{background:var(--navy);color:#fff}
+  .btn svg{width:16px;height:16px}
+
+  .video-title{margin:36px 0 14px;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.005em;color:var(--navy)}
+  .yt{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b0f14 center/cover no-repeat;cursor:pointer;box-shadow:0 10px 30px rgba(15,17,17,.12)}
+  .yt::before{content:"";position:absolute;inset:0 0 auto 0;height:110px;background:linear-gradient(rgba(0,0,0,.72),transparent)}
+  .yt .yt-head{position:absolute;top:18px;left:22px;right:22px;display:flex;align-items:center;gap:14px;color:#fff}
+  .yt .avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-weight:800;font-size:16px;color:var(--accent);border:2px solid rgba(255,255,255,.25)}
+  .yt .yt-title{font-weight:600;font-size:19px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .yt .yt-sub{font-size:14px;opacity:.85}
+  .yt .play{position:absolute;left:50%;top:50%;width:74px;height:52px;transform:translate(-50%,-50%);border-radius:14px;background:rgba(23,23,23,.82);display:grid;place-items:center;transition:background .15s}
+  .yt:hover .play{background:#ff0000}
+  .yt .play::after{content:"";border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff;margin-left:4px}
+  .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  .shot{margin:28px 0 8px}
+  .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(15,17,17,.08)}
+  .shot figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted)}
+
+  .callout{background:#f6f7f9;border-left:4px solid var(--accent);padding:18px 22px;border-radius:4px;margin:8px 0 18px}
+  .callout p,.callout li{font-size:15.5px;line-height:1.75;margin:0 0 6px}
+  .callout ul{margin:6px 0 0}
+
+  .award-list{list-style:none;padding:0;margin:0}
+  .award-list li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);margin:0}
+  .award-list li:last-child{border-bottom:1px solid var(--line)}
+  .award-list .when{font-weight:600;color:var(--navy)}
+  .award-list .what b{display:block;color:var(--navy)}
+  .award-list .what span{font-size:15px;color:var(--muted)}
+
+  .skill-row{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+  .skill-row:last-of-type{border-bottom:1px solid var(--line)}
+  .skill-row .k{font-weight:600;color:var(--navy);padding-top:6px}
+  .entry p.legend{font-size:14px;line-height:1.6;color:var(--muted);margin-top:14px}
+  .legend .tag{font-size:12px;padding:2px 8px}
+
+  footer{background:var(--navy);color:#c9d1db;padding:64px 0}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-end}
+  footer h2{margin:0 0 10px;color:#fff;font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.02em}
+  footer p{margin:0;font-size:17px;line-height:1.6;max-width:560px}
+  footer .contact{display:flex;flex-direction:column;gap:10px;font-size:16px}
+  footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+  footer a:hover{border-color:var(--accent)}
+
+  @media (max-width:1000px){ .hl-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:900px){
+    .hero{padding:64px 0 64px}
+    .hero .wrap,.main .wrap{grid-template-columns:1fr;gap:28px}
+    .highlights{margin-bottom:56px}
+    aside.toc{display:none}
+    nav.top{display:none;position:absolute;top:var(--header-h);left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 32px 20px;box-shadow:0 8px 16px rgba(0,0,0,.08)}
+    nav.top.open{display:flex}
+    .menu-btn{display:block}
+    .entry h2{font-size:27px}
+    .entry p.summary{font-size:18.5px}
+    .skill-row,.award-list li{grid-template-columns:1fr;gap:6px}
+  }
+  @media (max-width:560px){ .hl-grid,.facts{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+</svg>
+<div class="topbar"></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Hojeong <span>Kim</span></a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('nav.top').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#161d26" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="top">
+      <a href="#highlights">Highlights</a>
+      <a href="#ai-work">AI Systems</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Backend</a>
+      <a href="#skills">Skills</a>
+      <a class="gh" href="https://github.com/mellonmusk" target="_blank" rel="noopener"><svg><use href="#gh"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Software Engineer</p>
+        <h1>Hojeong<br>Kim</h1>
+      </div>
+      <div>
+        <p class="lede">I build AI agents and take them from design to production. I've designed <strong>LangGraph and RAG agents</strong>, earning recognition in three AI competitions.  I also built and deployed an MCP-powered agent to automate production incident triage, backed by a CI/CD and observability infrastructure. Beyond AI systems, I shipped <strong> Spring Boot backends</strong> with measurable performance gains. I learn quickly from hands-on work and communicate  technical ideas effectively in both Korean and English.</p>
+        <div class="facts">
+          <div class="fact"><b>B.S. Computer Science &amp; Engineering</b>Sogang University · graduating Feb 2027</div>
+          <div class="fact"><b>Korean &amp; English</b>Native Korean · OPIc AL, TOEIC 980</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HIGHLIGHTS ================= -->
+  <section class="highlights" id="highlights">
+    <div class="wrap">
+      <h2>What I bring</h2>
+      <p class="sub">Four strengths, each backed by shipped work below.</p>
+      <div class="hl-grid">
+        <a class="hl" href="#waveai">
+          <div class="num">3<small>AI Agent awards</small></div>
+          <h3>Agentic AI &amp; RAG</h3>
+          <p>Multi-agent LangGraph systems, ReAct tool selection, RAG pipelines and workflow automation, including a national Grand Prize.</p>
+          <span class="more">See WaveAI →</span>
+        </a>
+        <a class="hl" href="#looper">
+          <div class="num">−32.3%<small>p95</small></div>
+          <h3>Performance &amp; quality</h3>
+          <p>Lower latency through caching and indexing, async jobs for slow AI calls.</p>
+          <span class="more">See Looper →</span>
+        </a>
+        <a class="hl" href="#hanwha">
+          <div class="num">2<small>first-author paper</small></div>
+          <h3>Industry-academia projects</h3>
+          <p>Built AI pipelines across industry–academia projects, with one presented at ICAIIC 2026 and another accepted at KSC 2026.</p>
+          <span class="more">See experience →</span>
+        </a>
+        <a class="hl" href="#aiops">
+            <div class="num">6<small>servers managed</small></div>
+            <h3>DevOps & AIOps</h3>
+            <p>Hands-on experience with Docker, Jenkins CI/CD, and observability (Prometheus, Loki, Grafana), plus AI-driven incident triage validated through fault injection.</p>
+            <span class="more">Explore the AIOps agent →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <div class="wrap">
+      <aside class="toc" aria-label="On this page">
+        <h4>About</h4>
+        <a href="#awards">Awards</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Technical Skills</a>
+        <a href="#languages">Languages </a>
+        <h4>AI Systems</h4>
+        <a href="#waveai">WaveAI Multi-Agent System</a>
+        <a href="#negotiation">AI Negotiation Agent</a>
+        <a href="#inventory">Inventory Workflow Automation</a>
+        <a href="#aiops">AIOps Incident-Triage Agent</a>
+        <h4>Experience</h4>
+        <a href="#lg">LG AI Research</a>
+        <a href="#hanwha">Hanwha Robotics</a>
+        <a href="#kakao">Kakao Tech Bootcamp</a>
+        <h4>Backend Engineering</h4>
+        <a href="#looper">Looper: Team Calendar</a>
+        <a href="#community">Q&amp;A Platform</a>
+      </aside>
+
+      <!-- ===== ABOUT ===== -->
+      <div class="content">
+        <section class="group" id="about">
+          <p class="group-title">About</p>
+
+          <article class="entry" id="awards">
+            <h2>Awards</h2>
+            <ul class="award-list">
+              <li><div class="when">Aug 2026</div><div class="what"><b>Grand Prize (1st), 2026 AI·SW-Centered University Digital Competition</b><span>Deputy Prime Minister and Minister of Science and ICT Award </span></div></li>
+              <li><div class="when">Jan 2026</div><div class="what"><b>Grand Prize (1st), Silicon Valley Global Internship Program</b><span>Sogang University SW-Centered University Program </span></div></li>
+              <li><div class="when">Nov 2025</div><div class="what"><b>Honorable Mention (4th), 2025 AI Workflow Hackathon</b><span>Upstage </span></div></li>
+              <li><div class="when">2025</div><div class="what"><b>Grand Prize (1st), 2025 Seocho AI·Robot Public Service Competition</b><span>Seocho District Mayor's Award </br> Led user-centered service planning for a smart park initiative, grounded in visitor needs and usage patterns</span></div></li>
+            </ul>
+          </article>
+
+          <article class="entry" id="education">
+            <h2>Education</h2>
+            <ul class="award-list">
+              <li><div class="when">2022 – 2027</div><div class="what"><b>Sogang University</b><span>B.S. in Computer Science and Engineering · expected Feb 2027</span></div></li>
+              <li><div class="when">2025</div><div class="what"><b>Kakao Tech Bootcamp</b><span>Full-Stack Track · completed (Jan – Aug 2025)</span></div></li>
+              <li><div class="when">2019 – 2022</div><div class="what"><b>Hankuk Academy of Foreign Studies, Yongin</b><span>High school diploma</span></div></li>
+            </ul>
+          </article>
+
+            <article class="entry" id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skill-row"><div class="k">AI &amp; agents</div><div class="tags"><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">ReAct agents</span><span class="tag">Multi-agent orchestration</span><span class="tag">MCP</span><span class="tag">PyTorch</span></div></div>
+            <div class="skill-row"><div class="k">Programming Languages</div><div class="tags"><span class="tag strong">Java</span><span class="tag strong">Python</span><span class="tag strong">C++</span><span class="tag">TypeScript</span><span class="tag">C</span></div></div>
+            <div class="skill-row"><div class="k">Backend</div><div class="tags"><span class="tag strong">Spring Boot</span><span class="tag strong">FastAPI</span><span class="tag strong">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Redis</span><span class="tag">n8n</span><span class="tag">Kafka</span><span class="tag">JPA</span><span class="tag">Unit testing (JUnit, Mockito)</span></div></div>
+            <div class="skill-row"><div class="k">Frontend</div><div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span></div></div>
+            <div class="skill-row"><div class="k">DevOps &amp; observability</div><div class="tags"><span class="tag strong">Docker</span><span class="tag strong">Jenkins CI/CD</span><span class="tag">Prometheus</span><span class="tag">Loki</span><span class="tag">Grafana</span><span class="tag">Load balancing</span></div></div>
+            <p class="legend"><span class="tag strong">Dark</span> = proficient</p>
+          </article>
+
+          <article class="entry" id="languages">
+            <h2>Languages</h2>
+            <div class="meta"><span>OPIc AL (Aug 2026)</span><span>TOEIC 980 (Aug 2026)</span></div>
+            <p>
+  <b>Korean</b> (native) and <b>English</b> (fluent). </br>
+  
+  Having studied in Canada from an early age, I developed
+  strong English communication skills.
+  Comfortable collaborating with international teams and
+  working with English-language technical documentation.
+</p></article>
+        </section>
+        <!-- ===== AI SYSTEMS ===== -->
+        <section class="group" id="ai-work">
+          <p class="group-title">AI Systems</p>
+
+          <article class="entry" id="waveai">
+            <h2>WaveAI: Multi-Agent Smart-Home System</h2>
+            <div class="meta"><span class="badge">Grand Prize (1st) · Minister of Science and ICT Award</span><span>2026 AI·SW-Centered University Digital Competition(Aug 2026)</span></div>
+            <p class="summary">Architected the agent system connecting contactless radar-based sleep monitoring with intelligent home automation. Awarded 1st place nationally.</p>
+            <ul>
+              <li>Implemented a <b>LangGraph multi-agent system</b> with a ReAct loop that picks the right tool for each request, running a collect → analyze → automate → feedback → improve cycle.</li>
+              <li>Added <b>RAG over each user's sleep history</b> and parallel domain-specialist agents, so new domains plug in without changing the core.</li>
+              <li>Automated A/C temperature and lighting around the user's sleep schedule, recommended bedtimes, and adjusted to user feedback.</li>
+              <li>Built a <b>chatbot that controls IoT devices</b> and a React + TypeScript frontend.</li>
+            </ul>
+            <!-- <div class="tags"><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">React</span><span class="tag">TypeScript</span></div> -->
+            <div class="links">
+              <a class="btn" href="http://1.225.193.114:8502" target="_blank" rel="noopener">Try the live demo (korean website) ↗</a>
+            </div>
+            <div class="callout">
+              <p><strong>Demo guide</strong></p>
+              <ul>
+                <li>The demo date is fixed to Tuesday, June 30.</li>
+                <li>Click the logo at the top left to return to the landing page.</li>
+                <li>Open <em>Digital Twin Home</em>, then the WaveAI chat button (top right). Commands update the 3D model in real time.</li>
+                <li>Try: “Analyze my sleep over the last 7 days”, “Turn the bedroom light red and switch off the A/C”, “Set an alarm for 6 AM on weekdays”, “Find the device using the most power and turn it off”.</li>
+              </ul>
+            </div>
+            <h3 class="video-title">WaveAI: Introduction Video</h3>
+            <div class="yt" data-id="DHlVH8eD7T8" data-title="WaveAI: Multi-Agent Smart-Home System"></div>
+          </article>
+
+          <article class="entry" id="negotiation">
+            <h2>AI Negotiation Agent</h2>
+            <div class="meta"><span class="badge">Grand Prize (1st)</span><span>Silicon Valley Global Hackathon & CES 2026 visit program(Jan 2026)</span></div>
+            <p class="summary">Built a RAG agent for second-hand marketplaces that estimates fair prices and suggests negotiation strategies, fixing the information gap between buyers and sellers.</p>
+            <ul>
+              <li>Built the <b>data preprocessing pipeline</b> that grounds price estimates in reliable data.</li>
+              <li><b>Cut response time</b> by running processing steps in parallel.</li>
+              <li>Won first place and received <b>investment and co-founding offers</b> from the judges.</li>
+            </ul>
+            <!-- <div class="tags"><span class="tag">RAG</span><span class="tag">AI agent</span><span class="tag">Data pipeline</span></div> -->
+            <h3 class="video-title">AI Negotiation Agent: Introduction Video</h3>
+            <div class="yt" data-id="v8mjhgmYHAc" data-title="AI Negotiation Agent"></div>
+          </article>
+
+          <article class="entry" id="inventory">
+            <h2>Inventory Workflow Automation</h2>
+            <div class="meta"><span class="badge">Honorable Mention (4th)</span><span>Upstage 2025 AI Workflow Hackathon(Nov 2025)</span></div>
+            <p class="summary">Automated inventory and ordering for small businesses with OCR-based receipt and menu recognition and real-time stock tracking.</p>
+            <ul>
+              <li>Designed the <b>data model</b> for inventory management and stock alerts.</li>
+              <li>Built the <b>n8n workflows</b> that replace manual data entry and keep stock records accurate.</li>
+            </ul>
+            <!-- <div class="tags"><span class="tag">n8n</span><span class="tag">Workflow automation</span><span class="tag">Data modeling</span></div> -->
+            <h3 class="video-title">Inventory Automation: Introduction Video</h3>
+            <div class="yt" data-id="6IhpxADIKyU" data-title="Inventory Workflow Automation"></div>
+          </article>
+
+          <article class="entry" id="aiops">
+            <h2>AIOps Incident-Triage Agent</h2>
+            <div class="meta"><span>DevOps &amp; AIOps Engineer</span><span>Team project · URL-shortening service</span><span>Sep 2026 – Dec 2026</span></div>
+            <p class="summary">Built the deployment, observability and incident-response stack for a production URL-shortening service, then added an AI agent that investigates alerts and reports root causes.</p>
+            <ul>
+              <li><b>CI/CD:</b> Built a Docker + Jenkins pipeline that deploys only images that pass automated tests.</li>
+              <li><b>Observability:</b> Collected metrics and logs with Prometheus, Loki and Grafana and defined alerting rules.</li>
+              <li><b>Agentic triage:</b> When an alert fires, a Claude agent investigates through MCP tools (log search, metrics queries, deployment history, container status) and posts a root-cause report to Discord.</li>
+              <li><b>Least privilege:</b> The agent gets only scoped, read-only tools. Write actions such as rollback run on a separate server it cannot reach.</li>
+              <li><b>Evaluation:</b> Tested the agent by injecting faults into the running environment (bad deploy, database outage, overload). When it misdiagnosed the overload case, I compared models side by side and documented follow-up fixes.</li>
+              <li><b>Scale:</b> Expanded the infrastructure to six servers behind a load balancer, with caching.</li>
+            </ul>
+            <!-- <div class="tags"><span class="tag">MCP</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">Prometheus</span><span class="tag">Loki</span><span class="tag">Grafana</span><span class="tag">Load balancing</span></div> -->
+          </article>
+        </section>
+
+        <!-- ===== EXPERIENCE ===== -->
+        <section class="group" id="experience">
+          <p class="group-title">Experience</p>
+
+          <article class="entry" id="lg">
+            <h2>LG AI Research</h2>
+            <div class="meta"><span>Industry–Academia Project</span><span>Mar 2026 – Jun 2026</span></div>
+            <p class="summary">Worked with LG AI Research to build training data for radar-based human activity recognition.</p>
+            <ul>
+              <li>Designed a <b>point-cloud data synthesis and validation pipeline</b> for mmWave radar.</li>
+              <li>Generated in-home motion training data with NVIDIA's open-source Kimodo.</li>
+              <li>Ran mmWave radar measurements and <b>validated synthetic data against real-world captures</b> to confirm data quality.</li>
+            </ul>
+            <!-- <div class="tags"><span class="tag">mmWave radar</span><span class="tag">Synthetic data</span><span class="tag">Data validation</span></div> -->
+          </article>
+
+          <article class="entry" id="hanwha">
+            <h2>Hanwha Robotics</h2>
+            <div class="meta"><span>Internship Program</span><span>Sep 2025 – Dec 2025</span></div>
+            <p class="summary">Integrated a multimodal LLM with a collaborative robot, from camera input to motion control.</p>
+            <ul>
+              <li>Designed the <b>end-to-end pipeline</b>, from face recognition and image processing to robot motion control.</li>
+              <li><b>Benchmarked candidate models</b> on line continuity and travel efficiency, and adopted the best one to measurably improve the system.</li>
+              <li>Published the work as <b>first author and presented it at ICAIIC 2026</b>, an international conference.</li>
+            </ul>
+            <!-- <div class="tags"><span class="tag">Multimodal LLM</span><span class="tag">Robotics</span></div> -->
+            <div class="links">
+              <a class="btn" href="https://ieeexplore.ieee.org/abstract/document/11454283" target="_blank" rel="noopener">Read the paper on IEEE Xplore ↗</a>
+            </div>
+          </article>
+
+          <article class="entry" id="kakao">
+            <h2>Kakao Tech Bootcamp</h2>
+            <div class="meta"><span>Full-Stack Track · Backend Engineer Trainee</span><span>Jan 2025 – Aug 2025</span></div>
+            <p class="summary">Owned backend development for a team product, from requirements and specs through deployment and tuning, working in Agile sprints with goals set and met each sprint.</p>
+            <ul>
+              <li><b>Spec-first design:</b> Wrote API specifications and design documents so the frontend, AI and backend teams built against one contract.</li>
+              <li><b>Performance:</b> Found bottlenecks with monitoring and fixed them with DB indexing, query tuning and Redis caching.</li>
+              <li><b>Quality:</b> Introduced JUnit testing to catch regressions across frequent deployments.</li>
+              <li><b>Real-time systems:</b> Designed real-time data processing with WebSocket and Kafka.</li>
+            </ul>
+            <p>Details are in <a href="#looper">Looper</a> and the <a href="#community">Q&amp;A Platform</a> below.</p>
+          </article>
+        </section>
+
+        <!-- ===== BACKEND ===== -->
+        <section class="group" id="projects">
+          <p class="group-title">Backend Engineering</p>
+
+          <article class="entry" id="looper">
+            <h2>Looper: AI Team Calendar</h2>
+            <div class="meta"><span>Backend Engineer</span><span>Kakao Tech Bootcamp</span><span>Apr 2025 – Jul 2025</span></div>
+            <p class="summary">A Jira-style collaboration tool for bootcamp teams that uses AI to turn scrum-meeting notes into tasks, improved release by release from user feedback.</p>
+            <ul>
+              <li><b>Owned the backend design:</b> API specs, ERD, technology selection, per-domain tech specs and implementation.</li>
+              <li><b>Cut p95 latency by 32.3%</b> by caching read-heavy, rarely changed data in Redis, with DB indexing on top.</li>
+              <li><b>Moved the ~1-minute AI extraction to an async job</b> so the app stays responsive.</li>
+              <li>Delivered <b>real-time updates</b>: WebSocket for shared schedule edits, SSE for invitations and schedule-change notifications, and Kafka KStream + SSE for an event-streaming chatbot.</li>
+              <li><b>Made caching more reliable</b> with Redisson locks against cache avalanche and TTL jitter against cache stampede.</li>
+            </ul>
+            <!-- <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Redis</span><span class="tag">Redisson</span><span class="tag">Kafka KStream</span><span class="tag">WebSocket</span><span class="tag">SSE</span></div> -->
+            <figure class="shot">
+              <img src="images/looper-screens.jpg" width="2936" height="1482" loading="lazy" alt="Looper screens: the landing page with Kakao login, the monthly team calendar, the project-creation form with a teammate search dialog, and the scheduling chatbot adding practice sessions to the calendar.">
+              <figcaption>Landing page, team calendar, project creation with teammate invites, and the scheduling chatbot.</figcaption>
+            </figure>
+            <div class="links">
+              <a class="btn" href="https://github.com/100-hours-a-week/11-ellu-be" target="_blank" rel="noopener"><svg><use href="#gh"/></svg>View code on GitHub</a>
+            </div>
+          </article>
+
+          <article class="entry" id="community">
+            <h2>Q&amp;A Platform for Students</h2>
+            <div class="meta"><span>Full-Stack</span><span>Kakao Tech Bootcamp</span><span>Jan 2025 – Mar 2025</span></div>
+            <p class="summary">Built a Q&amp;A board on my own, from planning and design to frontend, backend and tests. Students ask anonymously, and only TAs and professors can answer.</p>
+            <ul>
+              <li>Implemented <b>role-based permissions</b> with Spring Boot and JPA so only TAs and professors can post answers.</li>
+              <li>Designed <b>RESTful APIs</b> for a clear, consistent client–server contract.</li>
+              <li>Reached <b>88% service-layer line coverage</b> with JUnit and Mockito unit tests.</li>
+            </ul>
+            <!-- <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">JPA</span><span class="tag">REST</span><span class="tag">JUnit</span><span class="tag">Mockito</span></div> -->
+            <div class="links">
+              <a class="btn" href="https://github.com/100-hours-a-week/2-holly-community-be/tree/main" target="_blank" rel="noopener"><svg><use href="#gh"/></svg>View code on GitHub</a>
+            </div>
+            <h3 class="video-title">Q&amp;A Platform: Demo Video</h3>
+            <div class="yt" data-id="-k2UpLSQH3I" data-title="Q&amp;A Platform for Students: Demo"></div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Hojeong Kim</h2>
+      <p>2026-2026</p>
+    </div>
+    <div class="contact">
+      <a href="https://github.com/mellonmusk" target="_blank" rel="noopener">github.com/mellonmusk</a>
+      <!-- Add your email / LinkedIn here, e.g.  <a href="mailto:you@example.com">you@example.com</a> -->
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Lightweight YouTube embeds: show the thumbnail, load the player on click.
+  document.querySelectorAll('.yt').forEach(el => {
+    const id = el.dataset.id, title = el.dataset.title;
+    el.style.backgroundImage = `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', 'Play video: ' + title);
+    el.innerHTML = `<div class="yt-head"><div class="avatar">HK</div><div style="min-width:0"><div class="yt-title"></div><div class="yt-sub">Hojeong Kim</div></div></div><div class="play"></div>`;
+    el.querySelector('.yt-title').textContent = title;
+    const load = () => {
+      // YouTube refuses to play embeds without a Referer (Error 153), which is what
+      // happens when the page is opened as a local file. Open the video on YouTube instead.
+      if (location.protocol === 'file:') {
+        window.open(`https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener');
+        return;
+      }
+      el.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${title.replace(/"/g,'&quot;')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      el.style.cursor = 'default';
+    };
+    el.addEventListener('click', load, { once: location.protocol !== 'file:' });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(); } });
+  });
+
+  // Highlight the current entry in the left list.
+  const links = [...document.querySelectorAll('.toc a')];
+  const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting && byId[en.target.id]) {
+        links.forEach(a => a.classList.remove('active'));
+        byId[en.target.id].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  Object.keys(byId).forEach(id => { const t = document.getElementById(id); if (t) obs.observe(t); });
+
+  // Close the mobile menu after picking a link.
+  document.querySelectorAll('nav.top a').forEach(a => a.addEventListener('click', () => document.querySelector('nav.top').classList.remove('open')));
+</script>
+</body>
+</html>
